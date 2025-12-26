@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Music Player UI</title>
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2fc212, #111);
+  color: #ffffff;
+}
+
+.player {
+  width: 320px;
+  background: #615959;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.album {
+  width: 100%;
+  height: 220px;
+ 
+  background: #2aa50c);
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(127,90,240,0.5);
+  transition: transform 0.4s;
+}
+
+.album:hover {
+  transform: scale(1.03);
+}
+
+.song {
+  text-align: center;
+}
+
+.song h3 {
+  margin: 5px 0;
+}
+
+.song p {
+  margin: 0;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.progress {
+  height: 6px;
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #13c41c;
+  animation: progress 10s linear infinite;
+}
+
+input[type="checkbox"] {
+  display: none;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  align-items: center;
+}
+
+.btn {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #13c41c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+.play::before {
+  content: "▶";
+  font-size: 22px;
+}
+
+.pause::before {
+  content: "⏸";
+  font-size: 22px;
+}
+
+#toggle:not(:checked) ~ .progress span {
+  animation-play-state: paused;
+}
+
+#toggle:not(:checked) ~ .controls label .pause {
+  display: none;
+}
+
+#toggle:checked ~ .controls label .play {
+  display: none;
+}
+
+@keyframes progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+    
+
+<div class="player">
+    <center>
+        <h1>MUSIC CENTER</h1>
+  <div class="album"><img src="iliyaraja.jpg"height="220"width="275" ></div>
+
+
+  </center>
+
+  <div class="song">
+    <h3>80s Hits</h3>
+    <p>Iliyaraja Hits</p>
+  </div>
+
+  <input type="checkbox" id="toggle">
+
+  <div class="progress">
+    <span></span>
+  </div>
+
+  <div class="controls">
+    <div class="btn">⏮</div>
+
+    <label for="toggle">
+      <div class="btn play"></div>
+      <div class="btn pause"></div>
+    </label>
+
+    <div class="btn">⏭</div>
+  </div>
+</div>
+
+</body>
+</html>
